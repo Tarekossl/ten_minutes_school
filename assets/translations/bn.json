@@ -1,0 +1,68 @@
+{
+  "app": {
+    "title": "নোটিশ ১০১"
+  },
+  "notices": {
+    "title": "নোটিশ",
+    "mark_all_read": "সব পড়া হয়েছে",
+    "new_label": "নতুন",
+    "unread_badge_semantics": "{}টি না-পড়া নোটিশ",
+    "unread_semantics": "না-পড়া নোটিশ",
+    "read_semantics": "পড়া নোটিশ",
+    "expand_hint": "খুলতে ট্যাপ করো",
+    "collapse_hint": "বন্ধ করতে ট্যাপ করো",
+    "attachment": "সংযুক্তি"
+  },
+  "filters": {
+    "all": "সব",
+    "unread": "না-পড়া",
+    "exams": "পরীক্ষা",
+    "classes": "ক্লাস",
+    "general": "সাধারণ"
+  },
+  "categories": {
+    "exams": "পরীক্ষা",
+    "classes": "ক্লাস",
+    "general": "সাধারণ"
+  },
+  "time": {
+    "just_now": "এইমাত্র",
+    "minutes_ago": "{} মিনিট আগে",
+    "hours_ago": "{} ঘণ্টা আগে",
+    "yesterday": "গতকাল"
+  },
+  "states": {
+    "empty_title": "এখনও কোনো নোটিশ নেই",
+    "empty_body": "তোমার স্কুলের নতুন নোটিশ এখানে দেখা যাবে",
+    "caught_up_title": "সব পড়া শেষ!",
+    "caught_up_body": "এই মুহূর্তে কোনো না-পড়া নোটিশ নেই।",
+    "error_title": "নোটিশ লোড করা যায়নি",
+    "error_body": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করো।",
+    "retry": "আবার চেষ্টা"
+  },
+  "snackbar": {
+    "mark_read_failed": "পড়া হিসেবে চিহ্নিত করা যায়নি",
+    "mark_all_failed": "সব পড়া হিসেবে চিহ্নিত করা যায়নি",
+    "mark_unread_failed": "না-পড়া হিসেবে চিহ্নিত করা যায়নি",
+    "marked_read": "পড়া হিসেবে চিহ্নিত হয়েছে",
+    "marked_unread": "না-পড়া হিসেবে চিহ্নিত হয়েছে",
+    "retry": "আবার চেষ্টা",
+    "undo": "ফিরিয়ে নাও"
+  },
+  "settings": {
+    "title": "সেটিংস",
+    "language": "ভাষা",
+    "theme": "থিম",
+    "theme_system": "সিস্টেম",
+    "theme_light": "লাইট",
+    "theme_dark": "ডার্ক",
+    "english": "English",
+    "bangla": "বাংলা"
+  },
+  "debug": {
+    "title": "ডিবাগ সুইচ",
+    "fail_next_load": "পরের লোড ব্যর্থ করো",
+    "fail_next_save": "পরের সেভ ব্যর্থ করো",
+    "empty_response": "খালি তালিকা দাও"
+  }
+}
