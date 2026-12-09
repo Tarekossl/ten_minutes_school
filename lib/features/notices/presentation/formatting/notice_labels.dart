@@ -5,12 +5,16 @@ import '../../../../core/l10n/locale_keys.g.dart';
 import '../../domain/entities/notice_category.dart';
 import '../../domain/entities/notice_filter.dart';
 
+// Labels take a BuildContext on purpose: `context.tr` makes the calling
+// widget rebuild when the language changes. A context-free `.tr()` would leave
+// const widgets showing the old language.
+
 extension NoticeCategoryUi on NoticeCategory {
-  String get label => switch (this) {
-    NoticeCategory.exams => LocaleKeys.categories_exams.tr(),
-    NoticeCategory.classes => LocaleKeys.categories_classes.tr(),
-    NoticeCategory.general => LocaleKeys.categories_general.tr(),
-  };
+  String label(BuildContext context) => context.tr(switch (this) {
+    NoticeCategory.exams => LocaleKeys.categories_exams,
+    NoticeCategory.classes => LocaleKeys.categories_classes,
+    NoticeCategory.general => LocaleKeys.categories_general,
+  });
 
   IconData get icon => switch (this) {
     NoticeCategory.exams => Icons.assignment_outlined,
@@ -20,11 +24,11 @@ extension NoticeCategoryUi on NoticeCategory {
 }
 
 extension NoticeFilterUi on NoticeFilter {
-  String get label => switch (this) {
-    NoticeFilter.all => LocaleKeys.filters_all.tr(),
-    NoticeFilter.unread => LocaleKeys.filters_unread.tr(),
-    NoticeFilter.exams => LocaleKeys.filters_exams.tr(),
-    NoticeFilter.classes => LocaleKeys.filters_classes.tr(),
-    NoticeFilter.general => LocaleKeys.filters_general.tr(),
-  };
+  String label(BuildContext context) => context.tr(switch (this) {
+    NoticeFilter.all => LocaleKeys.filters_all,
+    NoticeFilter.unread => LocaleKeys.filters_unread,
+    NoticeFilter.exams => LocaleKeys.filters_exams,
+    NoticeFilter.classes => LocaleKeys.filters_classes,
+    NoticeFilter.general => LocaleKeys.filters_general,
+  });
 }

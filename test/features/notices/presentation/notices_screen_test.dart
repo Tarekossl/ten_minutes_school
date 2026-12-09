@@ -144,6 +144,25 @@ void main() {
     expect(find.text('No notices yet'), findsOneWidget);
   });
 
+  testWidgets('switching language at runtime updates every label', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+    expect(find.text('Mark all read'), findsOneWidget);
+
+    // Regression: const widgets that used context-free `.tr()` kept the old
+    // language after a switch.
+    await tester
+        .element(find.byType(NoticesScreen))
+        .setLocale(AppLocales.bangla);
+    await pumpUntil(tester, find.text('সব পড়া হয়েছে'));
+
+    expect(find.text('সব পড়া হয়েছে'), findsOneWidget); // Mark all read.
+    expect(find.text('না-পড়া'), findsOneWidget); // Unread chip.
+    expect(find.text('Mark all read'), findsNothing);
+    expect(find.text('Unread'), findsNothing);
+  });
+
   testWidgets('renders in Bangla and dark mode', (tester) async {
     await pumpScreen(tester, theme: AppTheme.dark(), locale: AppLocales.bangla);
     expect(find.text('নোটিশ'), findsOneWidget);

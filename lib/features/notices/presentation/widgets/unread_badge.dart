@@ -25,7 +25,8 @@ class UnreadBadge extends StatelessWidget {
           ? const SizedBox.shrink()
           : Semantics(
               key: ValueKey(count),
-              label: LocaleKeys.notices_unread_badge_semantics.tr(
+              label: context.tr(
+                LocaleKeys.notices_unread_badge_semantics,
                 args: [formatCount(count, locale)],
               ),
               excludeSemantics: true,

@@ -43,21 +43,21 @@ class SettingsSheet extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              LocaleKeys.settings_title.tr(),
+              context.tr(LocaleKeys.settings_title),
               style: context.text.titleLarge?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
             ),
-            heading(LocaleKeys.settings_language.tr()),
+            heading(context.tr(LocaleKeys.settings_language)),
             SegmentedButton<String>(
               segments: [
                 ButtonSegment(
                   value: AppLocales.english.languageCode,
-                  label: Text(LocaleKeys.settings_english.tr()),
+                  label: Text(context.tr(LocaleKeys.settings_english)),
                 ),
                 ButtonSegment(
                   value: AppLocales.bangla.languageCode,
-                  label: Text(LocaleKeys.settings_bangla.tr()),
+                  label: Text(context.tr(LocaleKeys.settings_bangla)),
                 ),
               ],
               selected: {context.locale.languageCode},
@@ -67,20 +67,20 @@ class SettingsSheet extends ConsumerWidget {
                     : AppLocales.english,
               ),
             ),
-            heading(LocaleKeys.settings_theme.tr()),
+            heading(context.tr(LocaleKeys.settings_theme)),
             SegmentedButton<ThemeMode>(
               segments: [
                 ButtonSegment(
                   value: ThemeMode.system,
-                  label: Text(LocaleKeys.settings_theme_system.tr()),
+                  label: Text(context.tr(LocaleKeys.settings_theme_system)),
                 ),
                 ButtonSegment(
                   value: ThemeMode.light,
-                  label: Text(LocaleKeys.settings_theme_light.tr()),
+                  label: Text(context.tr(LocaleKeys.settings_theme_light)),
                 ),
                 ButtonSegment(
                   value: ThemeMode.dark,
-                  label: Text(LocaleKeys.settings_theme_dark.tr()),
+                  label: Text(context.tr(LocaleKeys.settings_theme_dark)),
                 ),
               ],
               selected: {themeMode},
@@ -88,29 +88,29 @@ class SettingsSheet extends ConsumerWidget {
                   .read(themeModeControllerProvider.notifier)
                   .set(value.first),
             ),
-            heading(LocaleKeys.debug_title.tr()),
+            heading(context.tr(LocaleKeys.debug_title)),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(LocaleKeys.debug_fail_next_load.tr()),
+              title: Text(context.tr(LocaleKeys.debug_fail_next_load)),
               value: debug.failNextLoad,
               onChanged: debugCtrl.setFailNextLoad,
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(LocaleKeys.debug_fail_next_save.tr()),
+              title: Text(context.tr(LocaleKeys.debug_fail_next_save)),
               value: debug.failNextSave,
               onChanged: debugCtrl.setFailNextSave,
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(LocaleKeys.debug_empty_response.tr()),
+              title: Text(context.tr(LocaleKeys.debug_empty_response)),
               value: debug.emptyResponse,
               onChanged: debugCtrl.setEmptyResponse,
             ),
             SizedBox(height: s.sm),
             OutlinedButton.icon(
               icon: const Icon(Icons.refresh),
-              label: Text(LocaleKeys.debug_reload.tr()),
+              label: Text(context.tr(LocaleKeys.debug_reload)),
               onPressed: () {
                 Navigator.of(context).pop();
                 ref.read(noticesControllerProvider.notifier).retry();

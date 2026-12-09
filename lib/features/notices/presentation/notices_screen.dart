@@ -43,7 +43,7 @@ class NoticesScreen extends ConsumerWidget {
         actions: [
           if (hasList) const _MarkAllReadButton(),
           IconButton(
-            tooltip: LocaleKeys.settings_title.tr(),
+            tooltip: context.tr(LocaleKeys.settings_title),
             icon: const Icon(Icons.tune),
             onPressed: () => SettingsSheet.show(context),
           ),
@@ -103,11 +103,14 @@ class NoticesScreen extends ConsumerWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(text.tr()),
+          content: Text(context.tr(text)),
           // Close on its own even though it has an action.
           persist: false,
           duration: const Duration(seconds: 5),
-          action: SnackBarAction(label: action.tr(), onPressed: onAction),
+          action: SnackBarAction(
+            label: context.tr(action),
+            onPressed: onAction,
+          ),
         ),
       );
   }
@@ -124,7 +127,7 @@ class _Title extends ConsumerWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(LocaleKeys.notices_title.tr()),
+        Text(context.tr(LocaleKeys.notices_title)),
         if (showBadge) ...[
           SizedBox(width: context.spacing.sm),
           UnreadBadge(count: count),
@@ -146,7 +149,7 @@ class _MarkAllReadButton extends ConsumerWidget {
       onPressed: hasUnread
           ? ref.read(noticesControllerProvider.notifier).markAllRead
           : null,
-      child: Text(LocaleKeys.notices_mark_all_read.tr()),
+      child: Text(context.tr(LocaleKeys.notices_mark_all_read)),
     );
   }
 }
@@ -165,8 +168,8 @@ class _Loaded extends ConsumerWidget {
         onRefresh: controller.refresh,
         child: StatusView(
           icon: Icons.campaign_outlined,
-          title: LocaleKeys.states_empty_title.tr(),
-          message: LocaleKeys.states_empty_body.tr(),
+          title: context.tr(LocaleKeys.states_empty_title),
+          message: context.tr(LocaleKeys.states_empty_body),
         ),
       );
     }
@@ -227,13 +230,13 @@ class _FilterEmpty extends StatelessWidget {
     return filter == NoticeFilter.unread
         ? StatusView(
             icon: Icons.done_all,
-            title: LocaleKeys.states_caught_up_title.tr(),
-            message: LocaleKeys.states_caught_up_body.tr(),
+            title: context.tr(LocaleKeys.states_caught_up_title),
+            message: context.tr(LocaleKeys.states_caught_up_body),
           )
         : StatusView(
             icon: Icons.inbox_outlined,
-            title: LocaleKeys.states_category_empty_title.tr(),
-            message: LocaleKeys.states_category_empty_body.tr(),
+            title: context.tr(LocaleKeys.states_category_empty_title),
+            message: context.tr(LocaleKeys.states_category_empty_body),
           );
   }
 }
@@ -249,9 +252,9 @@ class _ErrorBody extends ConsumerWidget {
       child: StatusView(
         isError: true,
         icon: Icons.warning_amber_rounded,
-        title: LocaleKeys.states_error_title.tr(),
-        message: LocaleKeys.states_error_body.tr(),
-        actionLabel: LocaleKeys.states_retry.tr(),
+        title: context.tr(LocaleKeys.states_error_title),
+        message: context.tr(LocaleKeys.states_error_body),
+        actionLabel: context.tr(LocaleKeys.states_retry),
         onAction: controller.retry,
       ),
     );

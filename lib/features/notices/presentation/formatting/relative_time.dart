@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:material_ui/material_ui.dart' show BuildContext;
 
 import '../../../../core/l10n/locale_keys.g.dart';
 
@@ -60,16 +61,22 @@ int _calendarDaysBetween(DateTime a, DateTime b) {
 }
 
 /// Turns a [RelativeTime] into text, with Bangla digits and day names in
-/// Bangla.
-String formatRelativeTime(RelativeTime time, String locale) {
+/// Bangla. Takes a [BuildContext] so the caller rebuilds when the language
+/// changes.
+String formatRelativeTime(BuildContext context, RelativeTime time) {
+  final locale = context.locale.toString();
   String n(int value) => NumberFormat.decimalPattern(locale).format(value);
   return switch (time) {
-    JustNow() => LocaleKeys.time_just_now.tr(),
-    MinutesAgo(:final minutes) => LocaleKeys.time_minutes_ago.tr(
+    JustNow() => context.tr(LocaleKeys.time_just_now),
+    MinutesAgo(:final minutes) => context.tr(
+      LocaleKeys.time_minutes_ago,
       args: [n(minutes)],
     ),
-    HoursAgo(:final hours) => LocaleKeys.time_hours_ago.tr(args: [n(hours)]),
-    Yesterday() => LocaleKeys.time_yesterday.tr(),
+    HoursAgo(:final hours) => context.tr(
+      LocaleKeys.time_hours_ago,
+      args: [n(hours)],
+    ),
+    Yesterday() => context.tr(LocaleKeys.time_yesterday),
     Weekday(:final date) => DateFormat.E(locale).format(date),
     ShortDate(:final date) => DateFormat.MMMd(locale).format(date),
   };

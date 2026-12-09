@@ -24,7 +24,7 @@ class FilterChipsBar extends ConsumerWidget {
           for (final filter in NoticeFilter.values)
             ChoiceChip(
               label: Text(
-                filter.label,
+                filter.label(context),
                 style: TextStyle(
                   color: filter == selected
                       ? context.colors.onPrimary

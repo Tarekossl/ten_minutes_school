@@ -38,12 +38,11 @@ class NoticeCard extends StatelessWidget {
     final s = context.spacing;
     final palette = context.palette;
     final unread = notice.isUnread;
-    final locale = context.locale.toString();
     final lang = context.locale.languageCode;
 
     final time = formatRelativeTime(
+      context,
       relativeTimeOf(notice.publishedAt, now),
-      locale,
     );
 
     final card = Card(
@@ -80,7 +79,7 @@ class NoticeCard extends StatelessWidget {
                       ),
                       SizedBox(height: s.xxs),
                       Text(
-                        '$time · ${notice.category.label}',
+                        '$time · ${notice.category.label(context)}',
                         style: context.text.bodySmall?.copyWith(
                           color: palette.mutedText,
                         ),
@@ -99,7 +98,7 @@ class NoticeCard extends StatelessWidget {
                 if (unread) ...[
                   SizedBox(width: s.sm),
                   Text(
-                    LocaleKeys.notices_new_label.tr(),
+                    context.tr(LocaleKeys.notices_new_label),
                     style: context.text.labelLarge?.copyWith(
                       color: palette.unreadAccent,
                       fontWeight: FontWeight.w700,
@@ -118,11 +117,11 @@ class NoticeCard extends StatelessWidget {
       button: true,
       expanded: expanded,
       label: unread
-          ? LocaleKeys.notices_unread_semantics.tr()
-          : LocaleKeys.notices_read_semantics.tr(),
+          ? context.tr(LocaleKeys.notices_unread_semantics)
+          : context.tr(LocaleKeys.notices_read_semantics),
       hint: expanded
-          ? LocaleKeys.notices_collapse_hint.tr()
-          : LocaleKeys.notices_expand_hint.tr(),
+          ? context.tr(LocaleKeys.notices_collapse_hint)
+          : context.tr(LocaleKeys.notices_expand_hint),
       child: Dismissible(
         key: ValueKey('swipe-${notice.id}'),
         // The card is never removed: a swipe only flips its read state.
@@ -218,7 +217,7 @@ class _AttachmentChip extends StatelessWidget {
         : link;
     return Chip(
       avatar: Icon(Icons.attach_file, size: context.spacing.lg),
-      label: Text('${LocaleKeys.notices_attachment.tr()} · $name'),
+      label: Text('${context.tr(LocaleKeys.notices_attachment)} · $name'),
       backgroundColor: context.palette.iconTileBackground,
       side: BorderSide.none,
     );
@@ -254,8 +253,8 @@ class _SwipeBackground extends StatelessWidget {
           SizedBox(width: s.sm),
           Text(
             read
-                ? LocaleKeys.notices_mark_read.tr()
-                : LocaleKeys.notices_mark_unread.tr(),
+                ? context.tr(LocaleKeys.notices_mark_read)
+                : context.tr(LocaleKeys.notices_mark_unread),
             style: context.text.labelLarge?.copyWith(
               color: context.colors.onPrimaryContainer,
             ),

@@ -164,6 +164,25 @@ abstract final class AppTheme {
           borderRadius: BorderRadius.circular(spacing.radiusSm),
         ),
       ),
+      // The default "off" switch was nearly invisible on our light surfaces.
+      // A visible outline and thumb make the off state readable.
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? scheme.onPrimary
+              : scheme.onSurfaceVariant,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? scheme.primary
+              : scheme.surface,
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? Colors.transparent
+              : scheme.onSurfaceVariant,
+        ),
+      ),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: scheme.primary),
       dividerTheme: DividerThemeData(color: scheme.outline, space: 1),
     );
