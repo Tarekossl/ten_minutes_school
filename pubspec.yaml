@@ -46,6 +46,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   connectivity_plus: ^7.3.2
+  intl: ^0.20.3
 
 dev_dependencies:
   flutter_test:

@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/l10n/app_locales.dart';
 import 'core/l10n/locale_keys.g.dart';
 import 'core/router/app_router.dart';
 import 'core/settings/theme_mode_controller.dart';
@@ -22,7 +23,7 @@ class NoticeApp extends ConsumerWidget {
       darkTheme: AppTheme.dark(),
       themeMode: themeMode,
       routerConfig: router,
-      localizationsDelegates: context.localizationDelegates,
+      localizationsDelegates: AppLocales.delegates(context),
       supportedLocales: context.supportedLocales,
       locale: context.locale,
     );

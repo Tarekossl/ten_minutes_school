@@ -15,6 +15,8 @@ abstract class LocaleKeys {
   static const notices_expand_hint = 'notices.expand_hint';
   static const notices_collapse_hint = 'notices.collapse_hint';
   static const notices_attachment = 'notices.attachment';
+  static const notices_mark_read = 'notices.mark_read';
+  static const notices_mark_unread = 'notices.mark_unread';
   static const notices = 'notices';
   static const filters_all = 'filters.all';
   static const filters_unread = 'filters.unread';
@@ -38,6 +40,8 @@ abstract class LocaleKeys {
   static const states_error_title = 'states.error_title';
   static const states_error_body = 'states.error_body';
   static const states_retry = 'states.retry';
+  static const states_category_empty_title = 'states.category_empty_title';
+  static const states_category_empty_body = 'states.category_empty_body';
   static const states = 'states';
   static const snackbar_mark_read_failed = 'snackbar.mark_read_failed';
   static const snackbar_mark_all_failed = 'snackbar.mark_all_failed';
@@ -46,6 +50,7 @@ abstract class LocaleKeys {
   static const snackbar_marked_unread = 'snackbar.marked_unread';
   static const snackbar_retry = 'snackbar.retry';
   static const snackbar_undo = 'snackbar.undo';
+  static const snackbar_refresh_failed = 'snackbar.refresh_failed';
   static const snackbar = 'snackbar';
   static const settings_title = 'settings.title';
   static const settings_language = 'settings.language';
@@ -60,5 +65,6 @@ abstract class LocaleKeys {
   static const debug_fail_next_load = 'debug.fail_next_load';
   static const debug_fail_next_save = 'debug.fail_next_save';
   static const debug_empty_response = 'debug.empty_response';
+  static const debug_reload = 'debug.reload';
   static const debug = 'debug';
 }

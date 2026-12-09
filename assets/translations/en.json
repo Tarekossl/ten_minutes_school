@@ -11,7 +11,9 @@
     "read_semantics": "Read notice",
     "expand_hint": "Tap to open",
     "collapse_hint": "Tap to close",
-    "attachment": "Attachment"
+    "attachment": "Attachment",
+    "mark_read": "Mark read",
+    "mark_unread": "Mark unread"
   },
   "filters": {
     "all": "All",
@@ -38,7 +40,9 @@
     "caught_up_body": "There are no unread notices right now.",
     "error_title": "Couldn't load notices",
     "error_body": "Check your connection and try again.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "category_empty_title": "Nothing here yet",
+    "category_empty_body": "There are no notices in this category yet."
   },
   "snackbar": {
     "mark_read_failed": "Couldn't mark as read",
@@ -47,7 +51,8 @@
     "marked_read": "Marked as read",
     "marked_unread": "Marked as unread",
     "retry": "RETRY",
-    "undo": "UNDO"
+    "undo": "UNDO",
+    "refresh_failed": "Couldn't refresh notices"
   },
   "settings": {
     "title": "Settings",
@@ -63,6 +68,7 @@
     "title": "Debug switches",
     "fail_next_load": "Fail next load",
     "fail_next_save": "Fail next save",
-    "empty_response": "Return empty list"
+    "empty_response": "Return empty list",
+    "reload": "Reload from scratch"
   }
 }
