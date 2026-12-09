@@ -112,8 +112,11 @@ class SettingsSheet extends ConsumerWidget {
               icon: const Icon(Icons.refresh),
               label: Text(context.tr(LocaleKeys.debug_reload)),
               onPressed: () {
+                // Read the controller before closing the sheet: once the
+                // sheet is popped, its `ref` must not be used any more.
+                final controller = ref.read(noticesControllerProvider.notifier);
                 Navigator.of(context).pop();
-                ref.read(noticesControllerProvider.notifier).retry();
+                controller.retry();
               },
             ),
           ],

@@ -27,12 +27,16 @@ class FakeNoticeRepository implements NoticeRepository {
   NoticeFailure? nextSaveError;
   Completer<void>? saveGate;
 
+  /// When set, a fetch waits on it, so a test can see the loading state.
+  Completer<void>? fetchGate;
+
   int fetchCalls = 0;
   final List<String> calls = [];
 
   @override
   Future<NoticesFeed> fetchNotices({bool unreadOnly = false}) async {
     fetchCalls++;
+    await fetchGate?.future;
     final error = nextFetchError;
     nextFetchError = null;
     if (error != null) throw error;

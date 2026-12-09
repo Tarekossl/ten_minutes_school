@@ -34,7 +34,13 @@ class NoticesScreen extends ConsumerWidget {
     });
 
     final async = ref.watch(noticesControllerProvider);
-    final feed = async.value;
+
+    // Decide by state first, not by "is there a value". Riverpod 3 keeps the
+    // previous value when the state becomes loading or error, so a reload
+    // from scratch would otherwise keep showing the old list instead of the
+    // skeleton and the error state. Pull to refresh never enters these
+    // states: it keeps the list and shows a snackbar on failure.
+    final feed = async.isLoading || async.hasError ? null : async.value;
     final hasList = feed != null && !feed.isEmpty;
 
     return Scaffold(
@@ -49,10 +55,10 @@ class NoticesScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: switch ((feed, async.hasError)) {
-        (final NoticesFeed feed, _) => _Loaded(feed: feed),
-        (null, true) => const _ErrorBody(),
-        (null, false) => const NoticeSkeletonList(),
+      body: switch (feed) {
+        final NoticesFeed feed => _Loaded(feed: feed),
+        null when async.isLoading => const NoticeSkeletonList(),
+        null => const _ErrorBody(),
       },
     );
   }
@@ -127,7 +133,16 @@ class _Title extends ConsumerWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(context.tr(LocaleKeys.notices_title)),
+        // Flexible + ellipsis: with large system font sizes or a long
+        // translation, the title shrinks instead of overflowing next to
+        // "Mark all read".
+        Flexible(
+          child: Text(
+            context.tr(LocaleKeys.notices_title),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
         if (showBadge) ...[
           SizedBox(width: context.spacing.sm),
           UnreadBadge(count: count),

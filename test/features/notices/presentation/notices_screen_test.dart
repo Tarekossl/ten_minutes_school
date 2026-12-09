@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +12,8 @@ import 'package:ten_minutes_school/core/theme/app_theme.dart';
 import 'package:ten_minutes_school/features/notices/domain/failures/notice_failure.dart';
 import 'package:ten_minutes_school/features/notices/presentation/notices_screen.dart';
 import 'package:ten_minutes_school/features/notices/presentation/providers/notice_repository_provider.dart';
+import 'package:ten_minutes_school/features/notices/presentation/providers/notices_controller.dart';
+import 'package:ten_minutes_school/features/notices/presentation/widgets/notice_skeleton_list.dart';
 
 import 'fake_notice_repository.dart';
 
@@ -142,6 +146,62 @@ void main() {
     repo.notices = [];
     await pumpScreen(tester);
     expect(find.text('No notices yet'), findsOneWidget);
+  });
+
+  testWidgets('"Reload from scratch" in settings reloads the list', (
+    tester,
+  ) async {
+    // A phone-sized screen, so the whole settings sheet fits.
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+
+    await pumpScreen(tester);
+    final before = repo.fetchCalls;
+
+    await tester.tap(find.byTooltip('Settings'));
+    await pumpUntil(tester, find.text('Reload from scratch'));
+    // Let the sheet finish sliding in before tapping its button.
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.tap(find.text('Reload from scratch'));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(tester.takeException(), isNull);
+    expect(repo.fetchCalls, before + 1);
+  });
+
+  testWidgets('a reload from scratch that fails replaces the list with the '
+      'error state', (tester) async {
+    await pumpScreen(tester);
+    expect(find.text('Title a'), findsOneWidget);
+
+    // Regression: Riverpod 3 keeps the previous value on loading/error, and
+    // the screen used to keep showing the old list.
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(NoticesScreen)),
+    );
+    repo
+      ..nextFetchError = const NetworkFailure()
+      ..fetchGate = Completer();
+    final reload = container.read(noticesControllerProvider.notifier).retry();
+    await tester.pump();
+    expect(find.byType(NoticeSkeletonList), findsOneWidget);
+    expect(find.text('Title a'), findsNothing);
+
+    repo.fetchGate!.complete();
+    await tester.runAsync(() => reload);
+    await tester.pump();
+    expect(find.text("Couldn't load notices"), findsOneWidget);
+    expect(find.text('Title a'), findsNothing);
+    expect(find.text('Mark all read'), findsNothing);
+
+    repo.fetchGate = Completer();
+    await tester.tap(find.text('Retry'));
+    await tester.pump();
+    expect(find.byType(NoticeSkeletonList), findsOneWidget);
+    repo.fetchGate!.complete();
+    await pumpUntil(tester, find.text('Title a'));
+    expect(find.text('Title a'), findsOneWidget);
   });
 
   testWidgets('switching language at runtime updates every label', (
